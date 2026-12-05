@@ -4,5 +4,5 @@ builds a tool that reads messy campus notices and puts the details into a clean 
 ## how to run: 
 1. clone this repo
 2. pip install -r requirements.txt
-3. copy .env.examples to .env and add your own API key
+3. copy .env.example to .env and add your own API key
 4. python -m pytest
