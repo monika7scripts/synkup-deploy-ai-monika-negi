@@ -50,6 +50,7 @@ For each input notice file, the tool outputs one UTF-8 JSON object matching the 
   "company_website": "string | null",
   "flags": ["string"]
 }
+```
 
 ## What it must do (day 7)
 
@@ -68,3 +69,37 @@ For each input notice file, the tool outputs one UTF-8 JSON object matching the 
 4. **Missing application deadline stays `null` and gets flagged:**
    - **Rule:** When an input notice specifies no application closing date (all 5 files in `01-inputs/`), the output sets `deadline_date: null` and appends `"deadline_missing"` to `flags`.
    - **Proves it false:** Any input in `01-inputs/input_1.txt` through `input_5.txt` returning a fabricated `YYYY-MM-DD` string in `deadline_date` or omitting `"deadline_missing"` from `flags`.
+
+## Boundaries (day 8)
+
+### In scope
+
+- Extract core placement fields (`company_name`, `roles`, `location`, `ctc_raw`, `ctc_min_lpa`, `ctc_max_lpa`, `stipend_raw`, `stipend_monthly_inr`, `deadline_date`, `apply_link`, `company_website`, `min_cgpa`, and `flags`) from plain-text placement notices in `01-inputs/` into UTF-8 JSON.
+- Deduplicate repeated tabular values (such as `"NOIDA"` appearing across multiple rows in `01-inputs/input_2.txt`) and separate general company homepages (`mindseekers.live`) from direct application links.
+- Emit explicit missing-data flags (`salary_missing`, `deadline_missing`, `apply_link_missing`) whenever a field is absent rather than guessing values.
+
+### Out of scope
+
+- **OCR on scanned or image-only PDFs:** Reason: `01-inputs/` already supplies extracted text files, and adding OCR libraries adds latency and installation fragility before core extraction works. Revisit if: the Placement Coordinator provides image-only scans with zero embedded text.
+- **Automated student eligibility filtering or shortlisting:** Reason: Eligibility depends on live student CGPA sheets, backlog rules, and department policies outside the placement notice text. Revisit if: the Placement Coordinator connects a verified student roster database in a future release.
+- **Splitting 9-role company brochures into separate per-role JSON objects *(Moved from In Scope for Day 8 — a 3-minute demo does not need multi-record splitting)*:** Reason: Brochures like `01-inputs/input_4.txt` and `01-inputs/input_5.txt` bundle 9 roles across 375–558 lines; keeping one JSON object per notice with a `roles` array keeps schema validation predictable for `v1.0`. Revisit if: the Placement Coordinator explicitly requests one row per role in CSV exports.
+- **Tempted by, not built — Company reputation & Glassdoor/ambitionBox salary enrichment:** Reason: Fetching external reviews or estimating missing salaries violates our core rule against inventing data absent from the notice. Revisit if: the Placement Coordinator asks for a separate market-benchmarking tool.
+
+### Provisional
+
+- **Degree-tiered CTC representation (`ctc_min_lpa` and `ctc_max_lpa` floats alongside `ctc_raw`):** Currently stored as min/max floats (`5.5` and `8.0` for `01-inputs/input_2.txt`) with `"TIERED_CTC"` in `flags`; may switch to a degree-keyed dictionary if the Placement Coordinator needs per-degree filtering.
+- **Minimum CGPA / percentage cutoff extraction (`min_cgpa`):** Reported verbatim as a numeric/raw requirement when stated in the notice, pending confirmation on how mixed CGPA vs. 10th/12th percentage cutoffs should be formatted.
+
+### The decision this tool does not make
+
+- **Student eligibility and shortlisting:** The tool reports the stated CGPA or degree criteria from the notice; it **does not decide who is eligible** to apply or shortlist students. The **Placement Coordinator** makes all eligibility and shortlisting decisions.
+
+## AI draft → my changes
+
+- **Drafted with:** Gemini (used to structure the Day 6 spec opening/schema, Day 7 testable rules, and Day 8 boundary lists from `01-inputs/` and `docs/findings.md`).
+- **What I changed, and why:**
+  - Separated `company_website` from `apply_link` in both golden files (`evals/golden/`) so `mindseekers.live` and `www.chicmicstudios.in` are stored as `company_website` while `apply_link` stays `null` with `apply_link_missing`, fixing the overconfidence bug observed in `outputs/v0_raw.json`.
+  - Moved multi-role brochure splitting (`01-inputs/input_4.txt`, `01-inputs/input_5.txt`) from `In scope` to `Out of scope` on Day 8 so the 3-minute demo stays focused on reliable single-notice JSON extraction without schema ambiguity.
+  - Added the explicit Extract-track boundary under `The decision this tool does not make` stating that the tool reports stated CGPA criteria while the Placement Coordinator decides who is eligible.
+- **What the AI got wrong or missed here:** Initially kept multi-role brochure splitting inside `In scope`, which would have complicated `v1.0` schema tests before the 3-minute demo, and omitted `ctc_raw`/`stipend_raw` alongside numeric fields.
+- **The one line in this file I would defend hardest:** `The tool reports the stated CGPA or degree criteria from the notice; it does not decide who is eligible to apply or shortlist students. The Placement Coordinator makes all eligibility and shortlisting decisions.`
