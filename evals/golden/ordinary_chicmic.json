@@ -1,0 +1,25 @@
+{
+  "source_file": "01-inputs/input_1.txt",
+  "case_type": "ordinary",
+  "expected_output": {
+    "company_name": "ChicMic Studios",
+    "roles": [
+      "QA",
+      "HTML"
+    ],
+    "location": "Mohali",
+    "ctc_raw": "2.64 - 3.6 LPA",
+    "ctc_min_lpa": 2.64,
+    "ctc_max_lpa": 3.6,
+    "stipend_raw": "10K per month",
+    "stipend_monthly_inr": 10000,
+    "deadline_date": null,
+    "apply_link": null,
+    "company_website": "www.chicmicstudios.in",
+    "flags": [
+      "MISSING_DEADLINE",
+      "MISSING_APPLY_LINK",
+      "OPEN: confirm whether 'QA, HTML' splits into 2 records or stays a roles array"
+    ]
+  }
+}

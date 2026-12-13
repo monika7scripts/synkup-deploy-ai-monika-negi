@@ -1,0 +1,25 @@
+{
+  "source_file": "01-inputs/input_2.txt",
+  "case_type": "awkward",
+  "expected_output": {
+    "company_name": "Mindseekers",
+    "roles": [
+      "Business Development Executive / Pre-Sales Executive"
+    ],
+    "location": "NOIDA",
+    "ctc_raw": "₹8.0 LPA (Engineering/MBA/MCA) / ₹5.5 LPA (BBA/BCA)",
+    "ctc_min_lpa": 5.5,
+    "ctc_max_lpa": 8.0,
+    "stipend_raw": null,
+    "stipend_monthly_inr": null,
+    "deadline_date": null,
+    "apply_link": null,
+    "company_website": "mindseekers.live",
+    "flags": [
+      "MISSING_DEADLINE",
+      "MISSING_APPLY_LINK",
+      "TIERED_CTC",
+      "OPEN: confirm whether degree-tiered CTC stores min/max floats or separate degree fields"
+    ]
+  }
+}
