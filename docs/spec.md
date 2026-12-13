@@ -94,6 +94,28 @@ For each input notice file, the tool outputs one UTF-8 JSON object matching the 
 
 - **Student eligibility and shortlisting:** The tool reports the stated CGPA or degree criteria from the notice; it **does not decide who is eligible** to apply or shortlist students. The **Placement Coordinator** makes all eligibility and shortlisting decisions.
 
+## Failure behaviour (day 9)
+
+| Trigger | Response (reject, partial with a flag, or retry) | What the caller sees | Flag |
+|---|---|---|---|
+| Input file is empty, unreadable, or not a valid `.txt` notice | Reject | Error message (`"invalid_input: empty or non-text file"`) and no JSON record emitted | `invalid_input` |
+| A field does not parse cleanly (e.g., tiered CTC or missing deadline/apply link) | Partial with a flag | Valid JSON object with the unparsed field set to `null` (or raw text preserved in `ctc_raw`) and the remaining fields populated | `parse_partial` (plus specific field flags like `salary_missing`, `deadline_missing`, `apply_link_missing`) |
+| Gemini API is down (`500` / `503` / network timeout) | Retry (up to 2 exponential-backoff retries), then reject | Warning logged during retries; if still down, exits with error `"api_unavailable"` and skips writing partial output | `api_unavailable` |
+| Gemini API returns `429` (too many requests / rate limit) | Retry (wait 5s → 15s, up to 2 retries), then reject | Rate-limit wait message in terminal; if still throttled, exits with `"rate_limited"` | `rate_limited` |
+| Model returns invalid or truncated JSON | Retry once with strict JSON-only reminder; if still invalid, reject | Error logged with raw response snippet; no corrupt JSON written | `invalid_json` |
+| Input notice exceeds model context limit | Reject | Error message (`"context_limit_exceeded: split notice before extraction"`) and file skipped | `context_limit_exceeded` |
+
+## Model plan (day 9)
+
+| Item | My plan |
+|---|---|
+| Model | `gemini-3.5-flash-lite` (verified working in `scripts/extract_v0.py` after `gemini-1.5-flash` returned `404 NOT_FOUND`) |
+| Tokens and ₹ per input | ~400–3,500 input tokens + ~150–250 output tokens per notice (measured in `outputs/v0_raw.json`); ~₹0.004 to ₹0.03 per notice |
+| What I can cache | The system prompt and JSON output schema instructions across all notices in a batch run |
+| What a rule or a cheaper model can handle | Deterministic Python regex/rules handle URL classification (`company_website` vs. `apply_link`), deduplicating repeated cities (`NOIDA`), `YYYY-MM-DD` date checks, and setting `*_missing` flags without an LLM call |
+| Cost cap per run | ₹5.00 maximum per batch run (hard stop if cumulative token cost exceeds ₹5.00 or 50 notices per run) |
+
+
 ## AI draft → my changes
 
 - **Drafted with:** Gemini (used to structure the Day 6 spec opening/schema, Day 7 testable rules, and Day 8 boundary lists from `01-inputs/` and `docs/findings.md`).
