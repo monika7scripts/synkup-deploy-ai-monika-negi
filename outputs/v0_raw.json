@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-inputs/input_1.txt",
+    "tokens_in": 553,
+    "tokens_out": 133,
+    "cost_inr": 0.013834,
+    "raw_output": "{\n  \"company_name\": \"ChicMic Studios\",\n  \"job_title\": \"QA, HTML\",\n  \"location\": \"Mohali\",\n  \"ctc_lpa\": \"2.64 - 3.6 LPA\",\n  \"stipend\": \"10K per month\",\n  \"eligibility\": \"B.Tech/BCA/MCA/MSC with 60% in graduation/post-graduation and 10th, 12th, and no backlogs.\",\n  \"deadline_date\": null,\n  \"apply_link\": null\n}"
+  },
+  {
+    "file": "01-inputs/input_2.txt",
+    "tokens_in": 482,
+    "tokens_out": 135,
+    "cost_inr": 0.013031,
+    "raw_output": "{\n  \"company_name\": \"Mindseekers\",\n  \"job_title\": \"Business Development Executive / Pre-Sales Executive\",\n  \"location\": null,\n  \"ctc_lpa\": \"₹8.0 LPA (Engineering/MBA/MCA) / ₹5.5 LPA (BBA/BCA)\",\n  \"stipend\": null,\n  \"eligibility\": \"B.Tech (CSE, IT, etc.), BCA, BBA, MCA, MBA (Freshers or experienced)\",\n  \"deadline_date\": null,\n  \"apply_link\": \"mindseekers.live\"\n}"
+  },
+  {
+    "file": "01-inputs/input_3.txt",
+    "tokens_in": 1114,
+    "tokens_out": 141,
+    "cost_inr": 0.021395,
+    "raw_output": "{\n  \"company_name\": null,\n  \"job_title\": \"Associate Analyst – Cyber Security\",\n  \"location\": \"Panchkula, Haryana\",\n  \"ctc_lpa\": null,\n  \"stipend\": null,\n  \"eligibility\": \"Bachelor's/Master's degree in Computer Science, Information Technology, Computer Applications or a related technical discipline. Freshers and candidates with up to 1 year (up to 2 years may be considered) of relevant experience in Cyber Security, Networking, IT Infrastructure or Security Operations.\",\n  \"deadline_date\": null,\n  \"apply_link\": null\n}"
+  }
+]
