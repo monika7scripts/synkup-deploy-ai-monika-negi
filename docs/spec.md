@@ -51,6 +51,8 @@ For each input notice file, the tool outputs one UTF-8 JSON object matching the 
   "flags": ["string"]
 }
 ```
+- **Roles normalization:** Multiple or comma-separated roles in a single notice (such as `"QA, HTML"` in `01-inputs/input_1.txt`) are split into separate strings inside the single notice's `roles` array (`["QA", "HTML"]`) rather than creating separate JSON objects.
+
 
 ## What it must do (day 7)
 
