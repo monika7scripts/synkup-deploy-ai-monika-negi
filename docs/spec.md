@@ -50,3 +50,21 @@ For each input notice file, the tool outputs one UTF-8 JSON object matching the 
   "company_website": "string | null",
   "flags": ["string"]
 }
+
+## What it must do (day 7)
+
+1. **Missing salary stays empty and gets flagged (Extract track requirement):**
+   - **Rule:** When an input notice contains neither a CTC figure nor an internship stipend (such as `01-inputs/input_3.txt`), the output sets `ctc_raw: null`, `ctc_min_lpa: null`, `ctc_max_lpa: null`, `stipend_raw: null`, `stipend_monthly_inr: null`, and appends `"salary_missing"` to `flags`.
+   - **Proves it false:** An input notice with no salary statement (`input_3.txt`) where the tool invents a non-null `ctc_min_lpa` or omits `"salary_missing"` from `flags`.
+
+2. **Homepage footers are not treated as application links:**
+   - **Rule:** When an input notice contains only a company homepage URL (such as `mindseekers.live` in `01-inputs/input_2.txt` or `www.chicmicstudios.in` in `01-inputs/input_1.txt`) and no dedicated registration form or job portal URL, the output sets `apply_link: null`, places the homepage in `company_website`, and appends `"apply_link_missing"` to `flags`.
+   - **Proves it false:** `01-inputs/input_2.txt` returning `"apply_link": "mindseekers.live"` or omitting `"apply_link_missing"` from `flags`.
+
+3. **Tabular location extraction without duplication:**
+   - **Rule:** When a notice lists the same work city across multiple rows of a pipe-delimited table (such as `SALES | INSIDE SALES | NOIDA` and `MARKETING | LEADS GENERATION | NOIDA` in `01-inputs/input_2.txt`), the output sets `location: "NOIDA"` (non-null, deduplicated) rather than `null` or `"NOIDA, NOIDA"`.
+   - **Proves it false:** `01-inputs/input_2.txt` returning `location: null` (the `v0` omission bug) or repeating `"NOIDA"` twice.
+
+4. **Missing application deadline stays `null` and gets flagged:**
+   - **Rule:** When an input notice specifies no application closing date (all 5 files in `01-inputs/`), the output sets `deadline_date: null` and appends `"deadline_missing"` to `flags`.
+   - **Proves it false:** Any input in `01-inputs/input_1.txt` through `input_5.txt` returning a fabricated `YYYY-MM-DD` string in `deadline_date` or omitting `"deadline_missing"` from `flags`.
