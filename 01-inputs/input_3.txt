@@ -1,0 +1,78 @@
+JOB DESCRIPTION
+Associate Analyst – Cyber Security
+Experience: Freshers – 1 Year (up to 2 years may be considered)
+Employment Location: Panchkula, Haryana
+1. Role Overview
+• We are looking for technically inclined candidates interested in Cyber Security, Network Security, Cloud
+Security and Security Operations. The selected candidates will support security assessments, vulnerability
+management, cloud security reviews, infrastructure protection and customer-facing cybersecurity
+engagements.
+2. Key Roles & Responsibilities
+• Network Security: Assess routers, switches, firewalls, VPNs, wireless networks, network architecture, access
+controls and segmentation.
+• Cloud Security: Support security reviews of AWS, Microsoft Azure and GCP, including VPCs, VNets, subnets,
+routing, security groups, IAM and cloud configurations.
+• Vulnerability Management: Conduct vulnerability scans, validate findings, prioritize risks using CVSS, track
+remediation and verify closure.
+• Security Assessments: Perform infrastructure, network, endpoint and basic application security
+assessments; review configurations and system hardening.
+• Security Operations: Analyse security logs and alerts using SIEM/EDR platforms; assist in incident triage,
+investigation and escalation.
+• System Security: Assess Windows and Linux systems, endpoint protection, patching, access controls and
+security configurations.
+• Customer Engagement: Support technical security assessments, customer security questionnaires,
+discussions and reporting.
+• Governance & Compliance: Assist in validating security controls against ISO 27001, SOC 2, HIPAA, GDPR
+and other applicable standards, including audit evidence and documentation.
+3. Educational Qualification & Eligibility
+• Bachelor's/Master's degree in Computer Science, Information Technology, Computer Applications or a related
+technical discipline.
+• Freshers and candidates with up to 1 year of relevant experience in Cyber Security, Networking, IT
+Infrastructure or SecurityOperations.
+• Candidates with up to 2 years of relevant experience may be considered based on technical competency.
+• Cybersecurity certifications, technical training and hands-on lab/project experience will be an added
+advantage.
+4. Technical Skills Required
+• Networking & Network Security: TCP/IP, OSI Model, DNS, DHCP, routing, switching, VLANs, subnetting,
+NAT, ports and protocols; firewalls, ACLs, VPNs, IDS/IPS, network segmentation and wireless security.
+• Cloud & Cloud Networking: Fundamentals of AWS, Microsoft Azure or GCP; AWS VPC, Azure VNet,
+subnets, route tables, security groups, NSGs and gateways; IAM, encryption, logging and cloud security
+configurations.
+• Cyber Security & Vulnerability Management: Vulnerability scanning, CVSS, risk prioritization, validation and
+remediation tracking; infrastructure security, secure configurations, system hardening and basic
+application/API security; CIS Benchmarks, OWASP Top 10 and NIST Cybersecurity Framework fundamentals.
+• Operating Systems & Security Operations: Windows and Linux fundamentals, system administration,
+patching and hardening; SIEM, EDR, log analysis, alert triage and incident investigation.
+5. Tools & Technologies
+• Network Security & Analysis: Nmap, Wireshark, TCPDump, Cisco, Fortinet, Palo Alto.
+• Vulnerability Assessment: Nessus, Qualys, OpenVAS.
+• Cloud Platforms: AWS, Microsoft Azure, Google Cloud Platform.
+• Security Monitoring: Microsoft Sentinel, Splunk, QRadar.
+• Endpoint Security: Microsoft Defender, CrowdStrike, SentinelOne.
+• Application Security: Burp Suite Community, OWASP ZAP.
+• Operating Systems: Windows, Linux, Kali Linux.
+• Academic, project, or hands-on lab exposure to these tools is acceptable.
+6. Preferred Certifications
+• Cyber Security: CompTIA Security+, EC-Council CEH (Practical), eJPT – Junior Penetration Tester, CompTIA
+CySA+.
+• Cloud & Cloud Networking: Microsoft Azure Fundamentals (AZ-900), Microsoft Azure Network Engineer
+Associate (AZ-700), AWS Certified Cloud Practitioner, AWS Certified Solutions Architect – Associate, Google
+Cloud Digital Leader.
+• Networking & Infrastructure: Cisco CCNA – Enterprise Networking, CompTIA Network+, Cisco Certified
+Support Technician (CCST) Networking.
+• Certifications are preferred and not mandatory.
+7. Key Competencies
+• Strong networking, infrastructure and cybersecurity fundamentals.
+• Analytical thinking, troubleshooting and problem-solving abilities.
+• Basic understanding of cloud platforms and cloud networking.
+• Good technical documentation and communication skills.
+• Team collaboration, task ownership and adherence to security procedures.
+• Proactive learning attitude and willingness to develop technical expertise.
+8. Performance Expectations
+• Execute assigned vulnerability assessments and security reviews accurately.• Identify, classify and document
+vulnerabilities and security misconfigurations.
+• Demonstrate practical understanding of networking, network security and cloud networking.
+• Maintain remediation trackers and deliver accurate assessment reports within timelines.
+• Contribute to internal and customer-facing cybersecurity engagements.
+• Continuously enhance technical skills through hands-on learning and certifications.
+-----------------------------------------------------------------------------

@@ -3,3 +3,4 @@
 -plan: Deploy AI into someone else's mess
 -track: extract
 -start date: 5 december 2026
+-owner role: Placement Cell Coordinator
