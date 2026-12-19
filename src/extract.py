@@ -81,3 +81,22 @@ def extract_cgpa(text: str) -> float | None:
         if match:
             return float(match.group(1))
     return None
+
+import hashlib
+
+def input_hash(source_file: str, content: str) -> str:
+    """Short fingerprint of source + content to skip already-processed inputs."""
+    return hashlib.sha256(f"{source_file}\n{content}".encode("utf-8")).hexdigest()[:16]
+
+
+def run_batch(items: list[tuple[str, str]], seen: set[str] | None = None) -> tuple[list[dict[str, Any]], set[str]]:
+    """Process each (source_file, text) only once using input_hash."""
+    seen = set() if seen is None else seen
+    results: list[dict[str, Any]] = []
+    for source_file, text in items:
+        h = input_hash(source_file, text)
+        if h in seen:
+            continue
+        seen.add(h)
+        results.append(extract_notice(text, source_file))
+    return results, seen

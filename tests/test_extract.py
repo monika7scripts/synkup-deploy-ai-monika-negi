@@ -26,3 +26,29 @@ def test_cgpa_rule_four_cases():
     assert extract_cgpa("7.5 CGPA") == 7.5
     assert extract_cgpa("min CGPA: 8.25") == 8.25
     assert extract_cgpa("6 LPA") is None
+
+from src.extract import NoticeExtraction, run_batch
+
+
+def test_property_roles_and_flags_valid_types():
+    out = NoticeExtraction(
+        source_file="input_1.txt",
+        company_name="ChicMic Studios",
+        roles=["QA", "HTML"],
+        flags=["deadline_missing", "apply_link_missing"],
+    ).model_dump()
+    assert "QA" in out["roles"]
+    assert "deadline_missing" in out["flags"]
+    assert isinstance(out["roles"], list)
+
+
+def test_batch_run_twice_writes_once():
+    items = [
+        ("input_1.txt", "Company: ChicMic Studios\nRole: QA"),
+        ("input_2.txt", "Company: Mindseekers\nRole: Sales"),
+    ]
+    first_results, seen = run_batch(items)
+    second_results, seen = run_batch(items, seen)
+    assert len(first_results) == 2
+    assert len(second_results) == 0
+    assert len(seen) == 2

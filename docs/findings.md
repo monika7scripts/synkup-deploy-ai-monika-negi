@@ -95,8 +95,18 @@ Ran `src/extract.py::extract_notice()` on 6 messy variants in `data/dirty/`. Not
 
 ## Same input, five runs (day 15)
 
+Ran `extract_notice()` 5 times on `01-inputs/input_1.txt` (with `temperature=0.0`, no cache):
+
 | Field | Stable? | Note |
 |---|---|---|
+| `source_file` | Stable (5/5) | Always exact filename passed by caller (rule) |
+| `company_name` | Stable (5/5) | Rule/prompt locks it cleanly to `"ChicMic Studios"` |
+| `roles` | Can vary | List order/phrasing can shift across model runs; test with property check (`len >= 1`, item type is `str`) |
+| `deadline_date` | Stable (5/5) | Regex rule; always `null` when absent |
+| `apply_link` | Stable (5/5) | Regex rule; never copies homepage footer URLs |
+| `flags` | Stable (5/5) | Rule-based check; order can vary if multiple flags exist, so test with `in` |
+
+
 
 ## Code trace (day 19)
 
