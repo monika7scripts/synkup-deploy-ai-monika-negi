@@ -1,25 +1,20 @@
-from pathlib import Path
-from src.extract import extract_notice, read_notice
-
-REQUIRED_KEYS = {
-    "source_file",
-    "company_name",
-    "roles",
-    "location",
-    "ctc_raw",
-    "ctc_min_lpa",
-    "ctc_max_lpa",
-    "stipend_raw",
-    "stipend_monthly_inr",
-    "deadline_date",
-    "apply_link",
-    "company_website",
-    "flags",
-}
+from src.extract import NoticeExtraction, validate_or_retry
 
 
-def test_extract_notice_has_all_required_keys():
-    sample_path = Path("01-inputs/input_1.txt")
-    text = read_notice(sample_path) if sample_path.exists() else "Sample notice"
-    output = extract_notice(text, source_file=str(sample_path))
-    assert REQUIRED_KEYS.issubset(output.keys())
+def test_broken_invalid_json_flags_shape_invalid():
+    out = validate_or_retry("{not valid json", "input_1.txt", retry_fn=lambda _: "still broken")
+    assert "shape_invalid" in out["flags"]
+
+
+def test_broken_wrong_type_flags_shape_invalid():
+    bad = '{"source_file": "input_1.txt", "roles": "not-a-list", "ctc_min_lpa": "six"}'
+    out = validate_or_retry(bad, "input_1.txt", retry_fn=lambda _: bad)
+    assert "shape_invalid" in out["flags"]
+
+
+def test_broken_output_succeeds_on_retry():
+    bad = '{"source_file": "input_1.txt", "ctc_min_lpa": "bad-number"}'
+    good = NoticeExtraction(source_file="input_1.txt", company_name="ChicMic Studios", flags=["deadline_missing"]).model_dump_json()
+    out = validate_or_retry(bad, "input_1.txt", retry_fn=lambda _: good)
+    assert "shape_invalid" not in out["flags"]
+    assert out["company_name"] == "ChicMic Studios"

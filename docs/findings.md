@@ -85,6 +85,12 @@ Ran `src/extract.py::extract_notice()` on 6 messy variants in `data/dirty/`. Not
 | `data/dirty/05_two_roles.txt` | `apply_link` extracted; `roles: []`, split CTC (`6 LPA / 4.5 LPA`) returned `null` | `multi_role_not_extracted` |
 | `data/dirty/06_hinglish_line.txt` | `apply_link` extracted; Hinglish note ignored; model fields `null`/`[]` | `hinglish_unparsed` |
 
+## Prompt check: before & after (day 13)
+
+- **Line changed in `src/prompt.txt`:** Added `"return null when absent, never guess"` and `"Never copy a company homepage footer URL into apply_link."`
+- **Before (3 inputs):** Model copied homepage URLs / guessed missing values where absent.
+- **After (3 inputs):** Returned `null` for absent `deadline_date`, `apply_link`, and missing `ctc_*`, with explicit flags in `flags`.
+- **Shape validation:** Added `NoticeExtraction` (Pydantic `model_validate_json`) with 1 retry and `shape_invalid` fallback (`tests/test_extract.py`).
 
 
 ## Same input, five runs (day 15)
