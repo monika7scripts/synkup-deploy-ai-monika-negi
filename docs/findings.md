@@ -75,8 +75,17 @@ Ordered with the question that changes the design most first:
 
 ## Dirty-data runs (day 12)
 
+Ran `src/extract.py::extract_notice()` on 6 messy variants in `data/dirty/`. Nothing was fixed yet.
 | Input file | What I got | Label |
 |---|---|---|
+| `data/dirty/01_removed_field.txt` | `apply_link: null`, `flags: ["apply_link_missing"]`; all model fields `null`/`[]` | `missing_field_stubbed` |
+| `data/dirty/02_empty_field.txt` | `apply_link: null`, `flags: ["apply_link_missing"]`; no `salary_missing` or `deadline_missing` flag yet | `empty_field_not_flagged` |
+| `data/dirty/03_unit_changed.txt` | `apply_link` extracted; `ctc_raw`, `ctc_min_lpa`, `ctc_max_lpa` are `null` for `Rs 6,00,000 p.a.` | `unit_not_parsed` |
+| `data/dirty/04_broken_line.txt` | `apply_link` extracted; `company_name`, `roles`, `location`, `ctc_*` are `null`/`[]` due to mid-value line breaks | `multiline_value_dropped` |
+| `data/dirty/05_two_roles.txt` | `apply_link` extracted; `roles: []`, split CTC (`6 LPA / 4.5 LPA`) returned `null` | `multi_role_not_extracted` |
+| `data/dirty/06_hinglish_line.txt` | `apply_link` extracted; Hinglish note ignored; model fields `null`/`[]` | `hinglish_unparsed` |
+
+
 
 ## Same input, five runs (day 15)
 

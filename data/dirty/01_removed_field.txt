@@ -1,0 +1,4 @@
+Company: ChicMic Studios
+Role: Associate Software Engineer
+Location: Mohali
+Deadline: 2026-07-20

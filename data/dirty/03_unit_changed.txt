@@ -1,0 +1,6 @@
+Company: ChicMic Studios
+Role: Associate Software Engineer
+Location: Mohali
+CTC: Rs 6,00,000 p.a.
+Deadline: 2026-07-20
+Apply: https://careers.chicmic.example/apply

@@ -1,0 +1,6 @@
+Company: ChicMic Studios
+Roles: Associate Software Engineer, QA Engineer
+Location: Mohali
+CTC: 6 LPA / 4.5 LPA
+Deadline: 2026-07-20
+Apply: https://careers.chicmic.example/apply

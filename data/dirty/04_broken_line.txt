@@ -1,0 +1,10 @@
+Company: ChicMic
+Studios
+Role: Associate
+Software Engineer
+Location: Mohali,
+Punjab
+CTC: 6
+LPA
+Deadline: 2026-07-20
+Apply: https://careers.chicmic.example/apply
