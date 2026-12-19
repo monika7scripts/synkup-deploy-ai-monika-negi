@@ -110,6 +110,7 @@ Pricing page date: 2026-12-13 (Gemini 3.5 Flash-Lite standard API pricing).
 | Day | What I ran | Tokens in | Tokens out | Cached tokens | Cost per input (₹) | Time per input (s) |
 |---|---|---|---|---|---|---|
 | Day 3 | `scripts/extract_v0.py` on `input_1.txt`, `input_2.txt`, `input_3.txt` (3 inputs total: 2,149 in / 409 out, ₹0.048 total) | 716 (avg) | 136 (avg) | 0 | ₹0.016 (avg) | ~1.4s |
+| Day 14 | `src/extract.py` on `01-inputs/input_1.txt` (2 runs, laptop, no cache, `api_key_missing` early return) | 0 (est. 716 from Day 3) | 0 (est. 136 from Day 3) | 0 | ₹0.00 local (est. ₹0.016 / ₹16 per 1,000 live) | 0.0015s / 0.0010s (read: ~0.001s, extract: ~0.0003s) |
 
 ---
 

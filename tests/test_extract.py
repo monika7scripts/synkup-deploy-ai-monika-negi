@@ -18,3 +18,11 @@ def test_broken_output_succeeds_on_retry():
     out = validate_or_retry(bad, "input_1.txt", retry_fn=lambda _: good)
     assert "shape_invalid" not in out["flags"]
     assert out["company_name"] == "ChicMic Studios"
+
+from src.extract import extract_cgpa
+
+def test_cgpa_rule_four_cases():
+    assert extract_cgpa("CGPA 7.5") == 7.5
+    assert extract_cgpa("7.5 CGPA") == 7.5
+    assert extract_cgpa("min CGPA: 8.25") == 8.25
+    assert extract_cgpa("6 LPA") is None

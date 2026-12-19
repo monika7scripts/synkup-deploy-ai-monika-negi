@@ -68,3 +68,16 @@ def extract_notice(text: str, source_file: str = "input.txt", model_name: str = 
         return resp.text or ""
 
     return validate_or_retry(_call(), source_file=source_file, retry_fn=lambda err: _call(err))
+
+import re
+
+def extract_cgpa(text: str) -> float | None:
+    patterns = [
+        r"(?i)(?:min(?:imum)?\s*)?cgpa\s*[:\-]?\s*(\d+(?:\.\d{1,2})?)",
+        r"(?i)(\d+(?:\.\d{1,2})?)\s*cgpa",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            return float(match.group(1))
+    return None
