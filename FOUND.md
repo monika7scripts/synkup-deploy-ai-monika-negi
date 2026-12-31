@@ -1,0 +1,42 @@
+# FOUND: what the model got confidently wrong
+
+## Finding 1
+
+**Where:** `src/extract.py` (`extract_notice`) — missing-field flag logic
+
+**What it claimed:** On `01-inputs/input_3.txt`, the output returned `'company_name': None` with `'flags': ['salary_missing', 'deadline_missing', 'apply_link_missing']` — omitting any flag for the missing company name.
+
+**Why it looked right:** The schema returned valid JSON with three accurate missing-field flags, so at a glance it looked like every missing required field had been flagged for the placement coordinator.
+
+**What was actually true:** `company_name` is a required field for a placement notice table; returning `None` without flagging it lets an incomplete row slip through silently.
+
+**How I caught it:** Ran `extract_notice()` on 6 inputs (3 from `01-inputs/` and 3 from `data/dirty/`) on Day 17 and checked every field and flag against the source text.
+
+**What I changed so it cannot happen again:** Added regression test `tests/test_extract.py::test_missing_company_name_is_flagged` asserting `"company_name_missing" in result["flags"]` when `company_name` is `None`.
+
+---
+
+## Finding 2
+
+**Where:** `01-inputs/input_1.txt` (`src/prompt.txt` / `extract_notice`)
+
+**What it claimed:** `'roles': ['QA', 'HTML']`
+
+**Why it looked right:** Both are short, valid-looking strings inside the `roles` list and passed Pydantic list-of-strings validation.
+
+**What was actually true:** Check and paste the exact line from `01-inputs/input_1.txt` (e.g., whether HTML was listed as a skill or part of a full role title).
+
+**How I caught it:** Same Day 17 field-by-field audit across 6 inputs.
+
+**What I changed so it cannot happen again:** Pending (will add a test/prompt update on Day 21 if needed).
+
+---
+
+## AI draft → my changes
+
+- **Drafted with:** Gemini to structure `FOUND.md` and identify the missing flag pattern in my live output.
+- **What I changed, and why:**
+  - Used my actual Day 17 live API outputs from `01-inputs/input_3.txt` and `01-inputs/input_1.txt` instead of generic examples.
+  - Added a regression test checking the exact `'company_name_missing'` flag.
+- **What the AI got wrong or missed here:** Initially flagged `api_key_missing` as an error before pointing out that `.env` wasn't loaded into PowerShell.
+- **The one line in this file I would defend hardest:** Valid JSON with accurate-looking flags can still silently drop a required missing-field warning (`company_name_missing`).

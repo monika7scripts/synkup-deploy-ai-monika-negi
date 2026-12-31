@@ -67,7 +67,11 @@ def extract_notice(text: str, source_file: str = "input.txt", model_name: str = 
         )
         return resp.text or ""
 
-    return validate_or_retry(_call(), source_file=source_file, retry_fn=lambda err: _call(err))
+    result = validate_or_retry(_call(), source_file=source_file, retry_fn=lambda err: _call(err))
+    if not result.get("company_name") and "company_name_missing" not in result["flags"]:
+        result["flags"].append("company_name_missing")
+    return result
+
 
 import re
 

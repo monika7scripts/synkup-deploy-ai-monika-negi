@@ -1,4 +1,5 @@
 from src.extract import NoticeExtraction, validate_or_retry
+from src.extract import extract_notice
 
 
 def test_broken_invalid_json_flags_shape_invalid():
@@ -52,3 +53,9 @@ def test_batch_run_twice_writes_once():
     assert len(first_results) == 2
     assert len(second_results) == 0
     assert len(seen) == 2
+
+def test_missing_company_name_is_flagged():
+    text = "Role: Associate Analyst – Cyber Security\nLocation: Panchkula, Haryana"
+    result = extract_notice(text, "01-inputs/input_3.txt")
+    assert result["company_name"] is None
+    assert "company_name_missing" in result["flags"]
