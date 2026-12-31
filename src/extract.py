@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from typing import Any, Callable, Optional
+import time
 
 from pydantic import BaseModel, ValidationError
 
@@ -52,20 +53,51 @@ def extract_notice(text: str, source_file: str = "input.txt", model_name: str = 
     prompt_template = Path("src/prompt.txt").read_text(encoding="utf-8")
     client = genai.Client(api_key=api_key)
 
+    if not text or not text.strip():
+        return NoticeExtraction(
+            source_file=source_file,
+            flags=["invalid_input"],
+        ).model_dump()
+
+    if "\x00" in text or sum(1 for c in text if ord(c) < 9 or 13 < ord(c) < 32) > max(5, len(text) * 0.05):
+        return NoticeExtraction(
+            source_file=source_file,
+            flags=["invalid_input"],
+        ).model_dump()
+
+    if len(text) > 100_000:
+        return NoticeExtraction(
+            source_file=source_file,
+            flags=["context_limit_exceeded"],
+        ).model_dump()
+
     def _call(extra_error: str = "") -> str:
         contents = f"{prompt_template}\n\nSource file: {source_file}\nNotice:\n{text}"
         if extra_error:
-            contents += f"\n\nPrevious JSON failed validation:\n{extra_error}\nFix and return valid JSON only."
-        resp = client.models.generate_content(
-            model=model_name,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=NoticeExtraction,
-                temperature=0.0,
-            ),
-        )
-        return resp.text or ""
+            contents += f"\n\nPrevious JSON failed validation:\n{extra_error}\nFix and return valid JSON."
+
+        max_retries = 2
+        for attempt in range(max_retries + 1):
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=NoticeExtraction,
+                        temperature=0.0,
+                    ),
+                )
+                return resp.text or ""
+            except Exception as exc:
+                msg = str(exc).lower()
+                is_timeout = isinstance(exc, TimeoutError) or "timeout" in msg or "timed out" in msg
+                is_429 = "429" in msg or "resource_exhausted" in msg or "rate limit" in msg
+                if (is_timeout or is_429) and attempt < max_retries:
+                    delay = (5 if attempt == 0 else 15) if is_429 else (2 ** (attempt + 1))
+                    time.sleep(delay)
+                    continue
+                raise
 
     result = validate_or_retry(_call(), source_file=source_file, retry_fn=lambda err: _call(err))
     if not result.get("company_name") and "company_name_missing" not in result["flags"]:
