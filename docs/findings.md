@@ -107,11 +107,30 @@ Ran `extract_notice()` 5 times on `01-inputs/input_1.txt` (with `temperature=0.0
 | `flags` | Stable (5/5) | Rule-based check; order can vary if multiple flags exist, so test with `in` |
 
 
+## Day 19 — Code Trace (Self-Trace: `src/extract.py`)
 
-## Code trace (day 19)
+- **File traced:** `src/extract.py` (self-trace — skipped peer `exercises/other.py` and GitHub issue)
+- **Signature & return value:** `def extract_notice(text: str, source_file: str = "input.txt", model_name: str = "gemini-3.5-flash-lite") -> dict[str, Any]`
+- **Input traced:** `01-inputs/input_3.txt`
 
 | Line | Variable | Value |
 |---|---|---|
+| 43 | `source_file` | `"01-inputs/input_3.txt"` |
+| 45 | `api_key` | `<loaded from GEMINI_API_KEY env var, redacted>` |
+| 52 | `prompt_template` | `<contents of src/prompt.txt>` |
+| 53 | `client` | `genai.Client(api_key=api_key)` |
+| 56 | `contents` | `f"{prompt_template}\n\nSource file: 01-inputs/input_3.txt\nNotice:\n{text}"` |
+| 59–67 | `resp` | Gemini `generate_content` response (`application/json`, `NoticeExtraction`, `temperature=0.0`) |
+| 68 | `resp.text` | Raw JSON string returned by Gemini (or `""` if empty) |
+| 70 | `result` | `dict` from `validate_or_retry(...)`: `company_name: None`, `roles: ['Associate Analyst – Cyber Security']`, `flags: ['salary_missing', 'deadline_missing', 'apply_link_missing']` |
+| 71–72 | `result["flags"]` | Appends `'company_name_missing'` since `company_name` is `None` |
+| 73 | `return result` | Final validated `dict` with all 4 missing-field flags |
+
+**Three sentences:**
+1. **What the code does:** `extract_notice()` loads `src/prompt.txt`, sends the notice to Gemini with structured JSON output (`NoticeExtraction`, `temperature=0.0`), validates/retries the reply via `validate_or_retry()`, and appends `company_name_missing` if `company_name` is empty.
+2. **What I would change:** I would add retry/backoff logic for `503 UNAVAILABLE` server errors directly inside `_call()` so both `pytest` and `evals/score.py` don't fail during API demand spikes.
+3. **What I do not understand:** I want to double-check how `validate_or_retry()` handles partial/malformed JSON when the retry call also fails—whether it preserves any already-parsed fields or resets them all to `None`.
+
 
 ## Cost (days 3, 14 and 24)
 
