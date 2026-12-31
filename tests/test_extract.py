@@ -92,3 +92,11 @@ def test_extract_notice_does_not_swallow_unexpected_errors(monkeypatch):
     monkeypatch.setattr(genai, "Client", boom)
     with pytest.raises(RuntimeError, match="real failure"):
         ex.extract_notice("Company: Acme", "data/dirty/01_removed_field.txt")
+
+
+def test_regression_missing_company_name_is_flagged():
+    from src.extract import read_notice, extract_notice
+
+    out = extract_notice(read_notice("01-inputs/input_3.txt"), "01-inputs/input_3.txt")
+    assert out["company_name"] is None
+    assert "company_name_missing" in out["flags"]

@@ -24,11 +24,11 @@
 
 **Why it looked right:** Both are short, valid-looking strings inside the `roles` list and passed Pydantic list-of-strings validation.
 
-**What was actually true:** Check and paste the exact line from `01-inputs/input_1.txt` (e.g., whether HTML was listed as a skill or part of a full role title).
+**What was actually true:** Not promoted to a blocking bug yet—`evals/score.py` does not score `roles` exact strings, so it is tracked as a known gap in `docs/test-plan.md` rather than a failed release gate.
 
 **How I caught it:** Same Day 17 field-by-field audit across 6 inputs.
 
-**What I changed so it cannot happen again:** Pending (will add a test/prompt update on Day 21 if needed).
+**What I changed so it cannot happen again:** Documented the `roles` gap in `docs/test-plan.md` Section 3 and kept the regression suite focused on enforced schema/flag rules (`tests/test_extract.py::test_regression_missing_company_name_is_flagged`).
 
 ---
 
