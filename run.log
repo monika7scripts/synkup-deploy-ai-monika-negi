@@ -1,0 +1,19 @@
+2026-12-31T11:18:38.084802+00:00 id=83de635a event=start detail=file=empty.txt
+2026-12-31T11:18:38.089564+00:00 id=83de635a event=end detail=status=rejected reason=invalid_input_empty
+2026-12-31T11:18:38.097096+00:00 id=af58f0df event=start detail=file=data/dirty/garbage_image.txt
+2026-12-31T11:18:38.097096+00:00 id=af58f0df event=end detail=status=rejected reason=invalid_input_binary
+2026-12-31T11:18:39.967623+00:00 id=7d52bc48 event=start detail=file=ok.txt
+2026-12-31T11:18:40.032365+00:00 id=7d52bc48 event=warning detail=reason=429 attempt=1/3 backoff_jitter=1.33s
+2026-12-31T11:18:40.038873+00:00 id=7d52bc48 event=end detail=status=ok flags=
+2026-12-31T11:18:40.046007+00:00 id=507534c0 event=start detail=file=bad.txt
+2026-12-31T11:18:40.048968+00:00 id=507534c0 event=end detail=status=failed reason=ValueError attempt=1/3
+2026-12-31T11:18:40.051631+00:00 id=70d5260e event=start detail=file=timeout_case.txt
+2026-12-31T11:18:40.054219+00:00 id=70d5260e event=warning detail=reason=timeout attempt=1/3 backoff_jitter=1.23s
+2026-12-31T11:18:40.056035+00:00 id=70d5260e event=warning detail=reason=timeout attempt=2/3 backoff_jitter=2.26s
+2026-12-31T11:18:40.056035+00:00 id=70d5260e event=end detail=status=failed reason=TimeoutError attempt=3/3
+2026-12-31T11:18:40.059868+00:00 id=3c575c6e event=start detail=file=rate_limit_case.txt
+2026-12-31T11:18:40.060904+00:00 id=3c575c6e event=warning detail=reason=429 attempt=1/3 retry_after=3.00s
+2026-12-31T11:18:40.062208+00:00 id=3c575c6e event=warning detail=reason=429 attempt=2/3 retry_after=3.00s
+2026-12-31T11:18:40.062208+00:00 id=3c575c6e event=end detail=status=failed reason=Fake429Error attempt=3/3
+2026-12-31T11:18:40.067832+00:00 id=6975d18d event=start detail=file=too_long.txt
+2026-12-31T11:18:40.095409+00:00 id=6975d18d event=end detail=status=rejected reason=context_limit_exceeded

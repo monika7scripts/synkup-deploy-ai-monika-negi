@@ -65,3 +65,78 @@ def test_non_retryable_error_raises_immediately(monkeypatch):
     with pytest.raises(ValueError, match="400 INVALID_ARGUMENT"):
         ex.extract_notice("Company: Acme", "bad.txt")
     assert calls["n"] == 1
+
+
+def test_forced_timeout_retries_3_tries_and_logs(monkeypatch):
+    import google.genai as genai
+
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+    sleeps = []
+    monkeypatch.setattr("time.sleep", lambda s: sleeps.append(s))
+    calls = {"n": 0}
+
+    class FakeModels:
+        def generate_content(self, **kwargs):
+            calls["n"] += 1
+            raise TimeoutError("request timed out")
+
+    class FakeClient:
+        def __init__(self, api_key):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(genai, "Client", FakeClient)
+    with pytest.raises(TimeoutError):
+        ex.extract_notice("Company: Acme", "timeout_case.txt")
+
+    assert calls["n"] == 3
+    assert len(sleeps) == 2
+    assert sleeps[1] > sleeps[0] - 0.5  # exponential backoff + jitter
+
+
+def test_forced_429_standin_uses_retry_after_and_stops_at_3(monkeypatch):
+    import google.genai as genai
+
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+    sleeps = []
+    monkeypatch.setattr("time.sleep", lambda s: sleeps.append(s))
+    calls = {"n": 0}
+
+    class Fake429Error(RuntimeError):
+        def __init__(self):
+            super().__init__("429 too many requests")
+            self.retry_after = 3
+
+    class FakeModels:
+        def generate_content(self, **kwargs):
+            calls["n"] += 1
+            raise Fake429Error()
+
+    class FakeClient:
+        def __init__(self, api_key):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(genai, "Client", FakeClient)
+    with pytest.raises(Fake429Error):
+        ex.extract_notice("Company: Acme", "rate_limit_case.txt")
+
+    assert calls["n"] == 3
+    assert sleeps == [3.0, 3.0]
+
+
+def test_forced_context_limit_exceeded_rejected(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+    huge_text = "A" * 100_001
+    out = ex.extract_notice(huge_text, "too_long.txt")
+    assert "context_limit_exceeded" in out["flags"]
+
+
+def test_forced_invalid_json_retries_once_then_rejects():
+    calls = {"n": 0}
+
+    def retry_fn(_err):
+        calls["n"] += 1
+        return "{still broken"
+
+    out = ex.validate_or_retry("{not valid json", source_file="invalid_json.txt", retry_fn=retry_fn)
+    assert calls["n"] == 1
+    assert "shape_invalid" in out["flags"]
