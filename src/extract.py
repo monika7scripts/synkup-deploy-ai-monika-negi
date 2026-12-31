@@ -115,6 +115,17 @@ def extract_notice(text: str, source_file: str = "input.txt", model_name: str = 
                         temperature=0.0,
                     ),
                 )
+                usage = getattr(resp, "usage_metadata", None)
+                if usage is not None:
+                    in_tok = getattr(usage, "prompt_token_count", 0) or 0
+                    out_tok = getattr(usage, "candidates_token_count", 0) or 0
+                    cached_tok = getattr(usage, "cached_content_token_count", 0) or 0
+                    _log_event(
+                        "usage",
+                        input_id,
+                        f"model={model_name} input_tokens={in_tok} output_tokens={out_tok} cached_tokens={cached_tok}",
+                    )
+
                 return resp.text or ""
             except Exception as exc:
                 msg = str(exc).lower()

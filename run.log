@@ -17,3 +17,107 @@
 2026-12-31T11:18:40.062208+00:00 id=3c575c6e event=end detail=status=failed reason=Fake429Error attempt=3/3
 2026-12-31T11:18:40.067832+00:00 id=6975d18d event=start detail=file=too_long.txt
 2026-12-31T11:18:40.095409+00:00 id=6975d18d event=end detail=status=rejected reason=context_limit_exceeded
+2026-12-31T11:43:10.751498+00:00 id=7bdf9ab2 event=start detail=file=01-inputs\input_1.txt
+2026-12-31T11:43:16.444963+00:00 id=7bdf9ab2 event=usage detail=model=gemini-3.5-flash-lite input_tokens=817 output_tokens=210 cached_tokens=0
+2026-12-31T11:43:16.444963+00:00 id=7bdf9ab2 event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:43:16.490420+00:00 id=bac8cf4e event=start detail=file=01-inputs\input_2.txt
+2026-12-31T11:43:21.540499+00:00 id=bac8cf4e event=usage detail=model=gemini-3.5-flash-lite input_tokens=746 output_tokens=200 cached_tokens=0
+2026-12-31T11:43:21.540499+00:00 id=bac8cf4e event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:43:21.588050+00:00 id=6d29d767 event=start detail=file=01-inputs\input_3.txt
+2026-12-31T11:43:25.630220+00:00 id=6d29d767 event=usage detail=model=gemini-3.5-flash-lite input_tokens=1378 output_tokens=182 cached_tokens=0
+2026-12-31T11:43:25.630220+00:00 id=6d29d767 event=end detail=status=ok flags=salary_missing,deadline_missing,apply_link_missing,company_name_missing
+2026-12-31T11:43:25.670407+00:00 id=74aeb404 event=start detail=file=01-inputs\input_4.txt
+2026-12-31T11:43:27.477622+00:00 id=74aeb404 event=end detail=status=failed reason=ServerError attempt=1/3
+2026-12-31T11:46:13.825265+00:00 id=74aeb404 event=start detail=file=01-inputs\input_4.txt
+2026-12-31T11:46:18.534863+00:00 id=74aeb404 event=usage detail=model=gemini-3.5-flash-lite input_tokens=6424 output_tokens=260 cached_tokens=0
+2026-12-31T11:46:18.535967+00:00 id=74aeb404 event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:46:20.565827+00:00 id=b462fbf1 event=start detail=file=01-inputs\input_5.txt
+2026-12-31T11:46:22.850249+00:00 id=b462fbf1 event=usage detail=model=gemini-3.5-flash-lite input_tokens=2074 output_tokens=249 cached_tokens=0
+2026-12-31T11:46:22.850249+00:00 id=b462fbf1 event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:46:24.859227+00:00 id=8a3e825f event=start detail=file=data\dirty\01_removed_field.txt
+2026-12-31T11:46:27.071216+00:00 id=8a3e825f event=usage detail=model=gemini-3.5-flash-lite input_tokens=354 output_tokens=142 cached_tokens=0
+2026-12-31T11:46:27.072222+00:00 id=8a3e825f event=end detail=status=ok flags=salary_missing,apply_link_missing
+2026-12-31T11:46:29.077536+00:00 id=84a7ef4b event=start detail=file=data\dirty\02_empty_field.txt
+2026-12-31T11:46:31.182588+00:00 id=84a7ef4b event=usage detail=model=gemini-3.5-flash-lite input_tokens=344 output_tokens=170 cached_tokens=0
+2026-12-31T11:46:31.182588+00:00 id=84a7ef4b event=end detail=status=ok flags=salary_missing,deadline_missing,apply_link_missing
+2026-12-31T11:46:33.194028+00:00 id=6ceb7313 event=start detail=file=data\dirty\03_unit_changed.txt
+2026-12-31T11:46:35.690450+00:00 id=6ceb7313 event=usage detail=model=gemini-3.5-flash-lite input_tokens=384 output_tokens=161 cached_tokens=0
+2026-12-31T11:46:35.690450+00:00 id=6ceb7313 event=end detail=status=ok flags=
+2026-12-31T11:46:37.699001+00:00 id=cef2f072 event=start detail=file=data\dirty\04_broken_line.txt
+2026-12-31T11:46:40.199473+00:00 id=cef2f072 event=usage detail=model=gemini-3.5-flash-lite input_tokens=381 output_tokens=186 cached_tokens=0
+2026-12-31T11:46:40.199473+00:00 id=cef2f072 event=end detail=status=ok flags=
+2026-12-31T11:46:42.206297+00:00 id=753301a3 event=start detail=file=data\dirty\05_two_roles.txt
+2026-12-31T11:46:44.292916+00:00 id=753301a3 event=usage detail=model=gemini-3.5-flash-lite input_tokens=382 output_tokens=196 cached_tokens=0
+2026-12-31T11:46:44.300856+00:00 id=753301a3 event=end detail=status=ok flags=
+2026-12-31T11:59:26.598253+00:00 id=7bdf9ab2 event=start detail=file=01-inputs\input_1.txt
+2026-12-31T11:59:30.571212+00:00 id=7bdf9ab2 event=usage detail=model=gemini-3.5-flash-lite input_tokens=817 output_tokens=210 cached_tokens=0
+2026-12-31T11:59:30.571212+00:00 id=7bdf9ab2 event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:59:32.584378+00:00 id=bac8cf4e event=start detail=file=01-inputs\input_2.txt
+2026-12-31T11:59:35.097777+00:00 id=bac8cf4e event=usage detail=model=gemini-3.5-flash-lite input_tokens=746 output_tokens=198 cached_tokens=0
+2026-12-31T11:59:35.104288+00:00 id=bac8cf4e event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:59:37.112207+00:00 id=6d29d767 event=start detail=file=01-inputs\input_3.txt
+2026-12-31T11:59:39.221011+00:00 id=6d29d767 event=usage detail=model=gemini-3.5-flash-lite input_tokens=1378 output_tokens=182 cached_tokens=0
+2026-12-31T11:59:39.221011+00:00 id=6d29d767 event=end detail=status=ok flags=salary_missing,deadline_missing,apply_link_missing,company_name_missing
+2026-12-31T11:59:41.228861+00:00 id=74aeb404 event=start detail=file=01-inputs\input_4.txt
+2026-12-31T11:59:44.138124+00:00 id=74aeb404 event=usage detail=model=gemini-3.5-flash-lite input_tokens=6424 output_tokens=259 cached_tokens=0
+2026-12-31T11:59:44.138124+00:00 id=74aeb404 event=end detail=status=ok flags=deadline_missing,apply_link_missing
+2026-12-31T11:59:46.149452+00:00 id=b462fbf1 event=start detail=file=01-inputs\input_5.txt
+2026-12-31T11:59:48.232700+00:00 id=b462fbf1 event=usage detail=model=gemini-3.5-flash-lite input_tokens=2074 output_tokens=257 cached_tokens=0
+2026-12-31T11:59:48.233257+00:00 id=b462fbf1 event=end detail=status=ok flags=salary_missing,deadline_missing,apply_link_missing
+2026-12-31T11:59:50.240262+00:00 id=8a3e825f event=start detail=file=data\dirty\01_removed_field.txt
+2026-12-31T11:59:51.911567+00:00 id=8a3e825f event=usage detail=model=gemini-3.5-flash-lite input_tokens=354 output_tokens=186 cached_tokens=0
+2026-12-31T11:59:51.911567+00:00 id=8a3e825f event=end detail=status=ok flags=salary_missing,apply_link_missing
+2026-12-31T11:59:53.925617+00:00 id=84a7ef4b event=start detail=file=data\dirty\02_empty_field.txt
+2026-12-31T11:59:56.419402+00:00 id=84a7ef4b event=usage detail=model=gemini-3.5-flash-lite input_tokens=344 output_tokens=170 cached_tokens=0
+2026-12-31T11:59:56.419402+00:00 id=84a7ef4b event=end detail=status=ok flags=salary_missing,deadline_missing,apply_link_missing
+2026-12-31T12:02:54.612791+00:00 id=7bdf9ab2 event=start detail=file=01-inputs\input_1.txt
+2026-12-31T12:02:58.607104+00:00 id=7bdf9ab2 event=usage detail=model=gemini-3.5-flash-lite input_tokens=566 output_tokens=210 cached_tokens=0
+2026-12-31T12:02:58.607104+00:00 id=7bdf9ab2 event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:03:00.623359+00:00 id=bac8cf4e event=start detail=file=01-inputs\input_2.txt
+2026-12-31T12:03:03.211977+00:00 id=bac8cf4e event=usage detail=model=gemini-3.5-flash-lite input_tokens=495 output_tokens=198 cached_tokens=0
+2026-12-31T12:03:03.215711+00:00 id=bac8cf4e event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:03:05.225267+00:00 id=6d29d767 event=start detail=file=01-inputs\input_3.txt
+2026-12-31T12:03:07.746890+00:00 id=6d29d767 event=usage detail=model=gemini-3.5-flash-lite input_tokens=1127 output_tokens=182 cached_tokens=0
+2026-12-31T12:03:07.749234+00:00 id=6d29d767 event=end detail=status=ok flags=salary_missing,apply_link_missing,deadline_missing,company_name_missing
+2026-12-31T12:03:09.764146+00:00 id=74aeb404 event=start detail=file=01-inputs\input_4.txt
+2026-12-31T12:03:12.416470+00:00 id=74aeb404 event=usage detail=model=gemini-3.5-flash-lite input_tokens=6173 output_tokens=258 cached_tokens=0
+2026-12-31T12:03:12.416470+00:00 id=74aeb404 event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:03:14.427637+00:00 id=b462fbf1 event=start detail=file=01-inputs\input_5.txt
+2026-12-31T12:03:16.303024+00:00 id=b462fbf1 event=usage detail=model=gemini-3.5-flash-lite input_tokens=1823 output_tokens=249 cached_tokens=0
+2026-12-31T12:03:16.303024+00:00 id=b462fbf1 event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:03:18.315526+00:00 id=8a3e825f event=start detail=file=data\dirty\01_removed_field.txt
+2026-12-31T12:03:20.616613+00:00 id=8a3e825f event=usage detail=model=gemini-3.5-flash-lite input_tokens=103 output_tokens=186 cached_tokens=0
+2026-12-31T12:03:20.618632+00:00 id=8a3e825f event=end detail=status=ok flags=salary_missing,apply_link_missing
+2026-12-31T12:03:22.627633+00:00 id=84a7ef4b event=start detail=file=data\dirty\02_empty_field.txt
+2026-12-31T12:03:24.702673+00:00 id=84a7ef4b event=usage detail=model=gemini-3.5-flash-lite input_tokens=93 output_tokens=170 cached_tokens=0
+2026-12-31T12:03:24.702673+00:00 id=84a7ef4b event=end detail=status=ok flags=salary_missing,apply_link_missing,deadline_missing
+2026-12-31T12:05:00.353099+00:00 id=7bdf9ab2 event=start detail=file=01-inputs\input_1.txt
+2026-12-31T12:05:03.908365+00:00 id=7bdf9ab2 event=usage detail=model=gemini-3.5-flash-lite input_tokens=566 output_tokens=210 cached_tokens=0
+2026-12-31T12:05:03.908365+00:00 id=7bdf9ab2 event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:05:05.917346+00:00 id=bac8cf4e event=start detail=file=01-inputs\input_2.txt
+2026-12-31T12:05:07.598462+00:00 id=bac8cf4e event=usage detail=model=gemini-3.5-flash-lite input_tokens=495 output_tokens=246 cached_tokens=0
+2026-12-31T12:05:07.598462+00:00 id=bac8cf4e event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:05:09.610208+00:00 id=6d29d767 event=start detail=file=01-inputs\input_3.txt
+2026-12-31T12:05:11.801542+00:00 id=6d29d767 event=usage detail=model=gemini-3.5-flash-lite input_tokens=1127 output_tokens=182 cached_tokens=0
+2026-12-31T12:05:11.809694+00:00 id=6d29d767 event=end detail=status=ok flags=salary_missing,apply_link_missing,deadline_missing,company_name_missing
+2026-12-31T12:05:13.816886+00:00 id=74aeb404 event=start detail=file=01-inputs\input_4.txt
+2026-12-31T12:05:16.033228+00:00 id=74aeb404 event=usage detail=model=gemini-3.5-flash-lite input_tokens=6173 output_tokens=256 cached_tokens=0
+2026-12-31T12:05:16.033228+00:00 id=74aeb404 event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:05:18.045138+00:00 id=b462fbf1 event=start detail=file=01-inputs\input_5.txt
+2026-12-31T12:05:20.154363+00:00 id=b462fbf1 event=usage detail=model=gemini-3.5-flash-lite input_tokens=1823 output_tokens=250 cached_tokens=0
+2026-12-31T12:05:20.154363+00:00 id=b462fbf1 event=end detail=status=ok flags=apply_link_missing,deadline_missing
+2026-12-31T12:05:22.169256+00:00 id=8a3e825f event=start detail=file=data\dirty\01_removed_field.txt
+2026-12-31T12:05:23.997117+00:00 id=8a3e825f event=usage detail=model=gemini-3.5-flash-lite input_tokens=103 output_tokens=186 cached_tokens=0
+2026-12-31T12:05:23.997117+00:00 id=8a3e825f event=end detail=status=ok flags=salary_missing,apply_link_missing
+2026-12-31T12:05:26.010543+00:00 id=84a7ef4b event=start detail=file=data\dirty\02_empty_field.txt
+2026-12-31T12:05:28.175492+00:00 id=84a7ef4b event=usage detail=model=gemini-3.5-flash-lite input_tokens=93 output_tokens=170 cached_tokens=0
+2026-12-31T12:05:28.175492+00:00 id=84a7ef4b event=end detail=status=ok flags=salary_missing,apply_link_missing,deadline_missing
+2026-12-31T12:05:30.190006+00:00 id=6ceb7313 event=start detail=file=data\dirty\03_unit_changed.txt
+2026-12-31T12:05:32.301823+00:00 id=6ceb7313 event=usage detail=model=gemini-3.5-flash-lite input_tokens=133 output_tokens=196 cached_tokens=0
+2026-12-31T12:05:32.303627+00:00 id=6ceb7313 event=end detail=status=ok flags=
+2026-12-31T12:05:34.314434+00:00 id=cef2f072 event=start detail=file=data\dirty\04_broken_line.txt
+2026-12-31T12:05:37.419896+00:00 id=cef2f072 event=usage detail=model=gemini-3.5-flash-lite input_tokens=130 output_tokens=186 cached_tokens=0
+2026-12-31T12:05:37.422196+00:00 id=cef2f072 event=end detail=status=ok flags=
+2026-12-31T12:05:39.431687+00:00 id=753301a3 event=start detail=file=data\dirty\05_two_roles.txt
+2026-12-31T12:05:41.501089+00:00 id=753301a3 event=usage detail=model=gemini-3.5-flash-lite input_tokens=131 output_tokens=196 cached_tokens=0
+2026-12-31T12:05:41.516396+00:00 id=753301a3 event=end detail=status=ok flags=
