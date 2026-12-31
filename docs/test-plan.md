@@ -10,7 +10,7 @@
 
 > Start this file on day 7 from the requirements in your spec. Extend it on days 18 and 25. A reviewer reads this file first. Then the reviewer runs `pytest` and `python evals/score.py`. The results must match this page exactly.
 
-**Runs on:** every push, through GitHub Actions (to be configured on Day 16). `pytest` must be green (with expected `xfail` markers until Day 11). · **Last full run:** 2026-12-13, local `pytest` (`1 passed, 3 xfailed`).
+**Runs on:** every push, through GitHub Actions (to be configured on Day 16). `pytest` must be green (with expected `xfail` markers until Day 11). · **Last full run:** 2026-12-31, local `python -m pytest` (`9 passed, 2 xfailed, 1 xpassed in 72.66s`).
 
 ## 1. What you test at each level
 
@@ -19,7 +19,7 @@
 | Requirement tests | Each "must" in the spec holds. | `tests/test_spec.py` | 3 (`xfail` on Day 7) | CI runs them. |
 | Unit tests | Each component does its one job. | `tests/test_basic.py` | 1 (expanding Day 11) | CI runs them. |
 | Shape tests | Invalid model output never gets through. | `tests/` | 0 (planned Day 13) | CI runs them. |
-| Evals | The output is right this often, per field. | `evals/cases.jsonl`, `evals/score.py` | 2 golden files now; 8 cases on Day 18 | You run them by hand before a release. |
+| Evals | The output is right this often, per field. | `evals/cases.jsonl`, `evals/score.py` | 2 golden files + 8 eval cases | You run them by hand before a release (and `test_eval_cases_run_all_rows` runs in CI). |
 | Failure tests | Every row of the spec's failure table behaves as written. | `tests/test_failures.py` | 0 (planned Day 22) | CI runs them. |
 | Regression tests | A bug you fixed stays fixed. | `tests/` | 0 (planned Day 17) | CI runs them. |
 
@@ -36,13 +36,22 @@ Every numbered "must" and "must not" in `docs/spec.md` has a test. A requirement
 
 ## 3. Eval set
 
-1. **How many cases:** 2 hand-worked golden cases on Day 6 (`evals/golden/ordinary_chicmic.json` and `evals/golden/awkward_mindseekers.json`), expanding to 8 cases in `evals/cases.jsonl` on Day 18.
+1. **How many cases (`n`):** `n = 8` cases in `evals/cases.jsonl` (scored by `evals/score.py` and run in pytest via `tests/test_extract.py::test_eval_cases_run_all_rows`).
 2. **How they were chosen:**
-   - **Normal:** `01-inputs/input_1.txt` (ChicMic Studios) — single company, clear city (`Mohali`), standard stipend (`10K per month`) + CTC range (`2.64 - 3.6 LPA`).
-   - **Edge / Awkward:** `01-inputs/input_2.txt` (Mindseekers) — degree-tiered CTC (`₹8.0 LPA` vs. `₹5.5 LPA`), repeated table location (`NOIDA`), and bare website footer (`mindseekers.live`) that caused an overconfident `apply_link` mistake in `outputs/v0_raw.json`.
-   - **Failure / Multi-role (to add Day 18):** `01-inputs/input_3.txt` (missing CTC and tagline-only company name) plus `01-inputs/input_4.txt` and `01-inputs/input_5.txt` (9-role brochures).
-3. **Who wrote the expected values:** Written by hand by Monika Negi directly from the line-numbered text in `01-inputs/`, never copied from `outputs/v0_raw.json`.
-4. **What is not tested yet:** Scanned/image-only PDFs without embedded text, non-English notices, and automated scoring via `evals/score.py` (scheduled for Day 18).
+   - **Normal (2):** `01-inputs/input_1.txt` (ChicMic Studios) and `01-inputs/input_2.txt` (Mindseekers).
+   - **Edge (4):** `01-inputs/input_3.txt` (missing company name), `data/dirty/03_unit_changed.txt` (Rs 6,00,000 p.a. unit conversion), `data/dirty/04_broken_line.txt` (broken line), and `data/dirty/06_hinglish_line.txt` (mixed Hindi/English).
+   - **Failure (2):** `data/dirty/01_removed_field.txt` (removed field) and `data/dirty/02_empty_field.txt` (empty field).
+3. **Who wrote the expected values:** Written by hand by Monika Negi directly from the source text in `01-inputs/` and `data/dirty/`.
+4. **Score per field (`python -m evals.score`):**
+   - `company_name`: **8/8**
+   - `location`: **7/8**
+   - `ctc_min_lpa`: **6/8**
+   - `ctc_max_lpa`: **6/8**
+   - `stipend_monthly_inr`: **8/8**
+   - `deadline_date`: **8/8**
+   - `apply_link`: **6/8**
+5. **What is not tested yet:** Multi-page PDF OCR quality, scanned/image-only notices, `roles` list exact-string matching, and forced API rate-limit/timeout handling (scheduled for Days 22–23).
+
 
 ## 4. Pass criteria for release
 

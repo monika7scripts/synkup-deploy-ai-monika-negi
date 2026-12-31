@@ -59,3 +59,22 @@ def test_missing_company_name_is_flagged():
     result = extract_notice(text, "01-inputs/input_3.txt")
     assert result["company_name"] is None
     assert "company_name_missing" in result["flags"]
+
+def test_eval_cases_run_all_rows():
+    import json, time
+    from pathlib import Path
+    from src.extract import read_notice
+
+    rows = [json.loads(line) for line in Path("evals/cases.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) == 8
+    for row in rows:
+        for attempt in range(3):
+            try:
+                out = extract_notice(read_notice(row["input_file"]), row["input_file"])
+                assert "flags" in out
+                break
+            except Exception as e:
+                if "503" in str(e) and attempt < 2:
+                    time.sleep(3)
+                    continue
+                raise
