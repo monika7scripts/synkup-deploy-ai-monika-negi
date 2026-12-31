@@ -32,6 +32,21 @@
 
 ---
 
+## Finding 3
+
+**Where:** `src/extract.py` (`extract_notice`) — PR from branch `patch-check` (closed without merging)
+
+**What it claimed:** Wrapping `validate_or_retry(_call(), ...)` in `except Exception: return NoticeExtraction(source_file=source_file, flags=["api_error"]).model_dump()` safely fixes crashes on `data/dirty/` and transient API failures.
+
+**Why it looked right:** The function stopped crashing and always returned valid Pydantic JSON with a flag, making every run appear green.
+
+**What was actually true:** The broad `except Exception` swallowed *all* failures—including transient `503 UNAVAILABLE` spikes and real code bugs (`RuntimeError`, `FileNotFoundError`, `KeyError`)—silently dropping notice data instead of retrying or surfacing the bug.
+
+**How I caught it:** Reviewed the `patch-check` PR against the three tricks (caught Trick #1: catching an error and returning a default) and wrote a test expecting unexpected errors to raise.
+
+**What I changed so it cannot happen again:** Closed the `patch-check` PR without merging and added `tests/test_extract.py::test_extract_notice_does_not_swallow_unexpected_errors`.
+
+
 ## AI draft → my changes
 
 - **Drafted with:** Gemini to structure `FOUND.md` and identify the missing flag pattern in my live output.

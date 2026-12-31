@@ -78,3 +78,17 @@ def test_eval_cases_run_all_rows():
                     time.sleep(3)
                     continue
                 raise
+
+def test_extract_notice_does_not_swallow_unexpected_errors(monkeypatch):
+    import pytest
+    import google.genai as genai
+    import src.extract as ex
+
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("real failure")
+
+    monkeypatch.setattr(genai, "Client", boom)
+    with pytest.raises(RuntimeError, match="real failure"):
+        ex.extract_notice("Company: Acme", "data/dirty/01_removed_field.txt")
