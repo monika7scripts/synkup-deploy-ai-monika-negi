@@ -35,30 +35,45 @@
 | Garbage / binary file (image renamed to `.txt`) | Reject (`invalid_input`) | We could not read this file as text. Please upload a plain `.txt` placement notice. | `tests/test_failures.py::test_garbage_binary_file_rejected` | Previously returned `api_key_missing` when no key was set; now caught by null/control-char check. |
 | Missing `company_name` (`01-inputs/input_3.txt`) | Partial with a flag (`company_name_missing`) | Extracted partial notice details. Company name is missing; please verify before publishing. | `tests/test_extract.py::test_regression_missing_company_name_is_flagged` | Model returned `None` with no explicit flag until lines 71–72 were added in `src/extract.py`. |
 | Cut-off / truncated model JSON reply | Partial with a flag (`shape_invalid`) | The extracted output was incomplete. Please review this notice manually and re-run if needed. | `tests/test_failures.py::test_truncated_model_reply_flagged` | Day 9 spec said reject (`invalid_json`), but `validate_or_retry()` retries once then returns `shape_invalid`. |
-| Timeout or HTTP `429` rate limit | Retry (max 2, `5s → 15s` for `429`) | The service is temporarily busy. Retrying automatically—please wait a moment. | `tests/test_failures.py::test_retry_only_on_429_and_timeout` | Day 9 spec also retried `500`/`503`; Day 22 narrowed retries to only timeouts and `429`. |
+| Timeout or HTTP `429` rate limit | Retry (max 3 tries, `retry-after` or backoff + jitter) | The service is temporarily busy. Retrying automatically—please wait a moment. | `tests/test_failures.py::test_forced_timeout_retries_3_tries_and_logs`, `tests/test_failures.py::test_forced_429_standin_uses_retry_after_and_stops_at_3` | Day 9 spec also retried `500`/`503`; narrowed retries strictly to timeouts and `429`, stopping after 3 tries. |
 | Non-retryable API/code error (`400`, `RuntimeError`) | Reject (raise) | Could not process this notice right now. Check the input and configuration, then try again. | `tests/test_failures.py::test_non_retryable_error_raises_immediately` | Broad `except` blocks risked hiding bugs; now unexpected errors raise immediately. |
-| Input exceeds context limit (`> 100,000` chars) | Reject (`context_limit_exceeded`) | This notice is too long to process. Please split it into smaller files and retry. | Guard in `src/extract.py::extract_notice` (no unit test yet) | Added a hard character limit check before the API call. |
-| Missing `GEMINI_API_KEY` | Reject (`api_key_missing`) | Extraction is not configured right now. Please contact support to check API setup. | Existing key-missing check in `tests/test_extract.py` | Returns early with flag so missing config is never silently treated as empty output. |
+| Input exceeds context limit (`> 100,000` chars) | Reject (`context_limit_exceeded`) | This notice is too long to process. Please split it into smaller files and retry. | `tests/test_failures.py::test_forced_context_limit_exceeded_rejected` | Added a hard character limit check before the API call. |
+| Missing `GEMINI_API_KEY` | Reject (`api_key_missing`) | Extraction is not configured right now. Please contact support to check API setup. | `tests/test_failures.py::test_missing_api_key_rejected` | Returns early with flag so missing config is never silently treated as empty output. |
+
+
 
 ## What still breaks it
 
 - Transient `500` / `503 UNAVAILABLE` errors are not retried automatically because Day 22 restricts retries strictly to timeouts and `429`.
-- `context_limit_exceeded` (`len(text) > 100_000`) has a guard in `src/extract.py`, but no dedicated unit test in `tests/test_failures.py` yet.
 - `evals/score.py` does not score exact strings inside `roles` (e.g., whether `'HTML'` belongs in `roles`), so that gap is not blocked by CI.
-- Real cost/time measurements and `run.log` output for Day 22–25 bad-input runs still need to be recorded below.
+- Transient `500` / `503 UNAVAILABLE` errors are not retried automatically because retries are restricted strictly to timeouts and `429`. During Day 25 verification, live `503` spikes caused `test_batch_run_twice_writes_once` and `test_regression_missing_company_name_is_flagged` in `tests/test_extract.py` to fail on the first attempt.
+- `evals/score.py` does not score exact strings inside `roles` (e.g., whether `'HTML'` belongs in `roles`), so that gap is not blocked by CI.
+
 
 ## Log excerpt
 
-[Paste 10 real lines from `run.log` for a run on bad input before closing this file on Day 25.]
+```text
+2026-12-31T11:18:38.084802+00:00 id=83de635a event=start detail=file=empty.txt
+2026-12-31T11:18:38.089564+00:00 id=83de635a event=end detail=status=rejected reason=invalid_input_empty
+2026-12-31T11:18:38.097096+00:00 id=af58f0df event=start detail=file=data/dirty/garbage_image.txt
+2026-12-31T11:18:38.097096+00:00 id=af58f0df event=end detail=status=rejected reason=invalid_input_binary
+2026-12-31T11:18:39.967623+00:00 id=7d52bc48 event=start detail=file=ok.txt
+2026-12-31T11:18:40.032365+00:00 id=7d52bc48 event=warning detail=reason=429 attempt=1/3 backoff_jitter=1.33s
+2026-12-31T11:18:40.038873+00:00 id=7d52bc48 event=end detail=status=ok flags=
+2026-12-31T11:18:40.046007+00:00 id=507534c0 event=start detail=file=bad.txt
+2026-12-31T11:18:40.048968+00:00 id=507534c0 event=end detail=status=failed reason=ValueError attempt=1/3
+2026-12-31T11:18:40.051631+00:00 id=70d5260e event=start detail=file=timeout_case.txt
+```
 
 ## Cost per run, measured
 
-| What I ran | Tokens per input | Cost per input (₹) | Time per input (s) |
-|---|---|---|---|
-| Day 9 baseline (`outputs/v0_raw.json`, estimate) | ~400–3,500 input + ~150–250 output | ~₹0.004–₹0.03 | `[fill in measured s]` |
-| `data/dirty/` + garbage + truncated reply (Day 22–25) | `[fill in measured tokens]` | `[fill in measured ₹]` | `[fill in measured s]` |
+Rates from Gemini API pricing page (`ai.google.dev/pricing`, checked 2026-12-31) for `gemini-3.5-flash-lite`: Input `$0.30`/1M, Output `$2.50`/1M, Cached `$0.03`/1M, at `₹93.45`/USD.
 
----
+| What I ran | Tokens per input (avg) | Cost per input (₹) | Time per input (s) |
+|---|---:|---:|---:|
+| Before prompt lever (10 inputs: `01-inputs/` + `data/dirty/`) | 1328.4 in / 195.6 out / 0 cached | ₹0.08294 | ~2.6s |
+| After shortening `src/prompt.txt` (same 10 inputs) | 1077.4 in / 207.8 out / 0 cached | ₹0.07875 (−5.05%) | ~2.3s |
+
 
 ## AI draft → my changes
 

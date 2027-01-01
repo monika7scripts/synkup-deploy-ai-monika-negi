@@ -140,3 +140,8 @@ def test_forced_invalid_json_retries_once_then_rejects():
     out = ex.validate_or_retry("{not valid json", source_file="invalid_json.txt", retry_fn=retry_fn)
     assert calls["n"] == 1
     assert "shape_invalid" in out["flags"]
+
+def test_missing_api_key_rejected(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    out = ex.extract_notice("Company: Acme", "no_key.txt")
+    assert "api_key_missing" in out["flags"]
