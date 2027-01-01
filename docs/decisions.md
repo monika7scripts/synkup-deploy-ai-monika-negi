@@ -87,3 +87,40 @@
   - Tied the "rule for URLs" decision directly to the Day 3 `mindseekers.live` `apply_link` mistake in `docs/findings.md` and the 4 CGPA assertions in `tests/test_extract.py`.
 - **What the AI got wrong or missed here:** Initially gave me a simplified single-table `docs/decisions.md` instead of this full template with the decision blocks, open questions, and Day 27/30 placeholders.
 - **The one line in this file I would defend hardest:** Sending deterministic fields (`cgpa`, URLs, flags) to a rule instead of the model is cheaper, testable, and avoids invented links.
+
+
+# Architectural & Engineering Decisions
+
+## Top 3 Decisions
+
+### 1. Restrict retries strictly to timeouts and HTTP `429` (max 3 tries)
+- **Chose:** Retry only timeouts and `429` using `retry-after` or exponential backoff + jitter, capped at 3 tries; let unexpected errors raise immediately.
+- **Rejected & why:** Broad `except Exception` fallback returning empty JSON (from the patch-check PR). Rejected because it silently swallowed `503` spikes and real Python bugs, risking empty rows in the coordinator's sheet.
+- **Revisit if:** Live `503 UNAVAILABLE` spikes begin breaking scheduled batch runs more than once a week.
+
+### 2. Validate inputs before checking `GEMINI_API_KEY`
+- **Chose:** Check for empty/whitespace, binary/control-character files, and `> 100,000` char length before checking for `GEMINI_API_KEY` or calling Gemini.
+- **Rejected & why:** Checking the API key first. Rejected because garbage inputs like `data/dirty/garbage_image.txt` returned `api_key_missing` instead of `invalid_input` when run without a key.
+- **Revisit if:** A new supported input format (like PDFs or images) is added to the pipeline.
+
+### 3. Shorten `src/prompt.txt` and rely on `response_schema=NoticeExtraction`
+- **Chose:** Remove the redundant JSON example and repeated field list from `src/prompt.txt` to cut input tokens (`1328.4 → 1077.4`, −18.9%).
+- **Rejected & why:** Context caching or routing to a smaller model for Day 24. Rejected for now because `gemini-3.5-flash-lite` is already cheap (`₹0.07875`/input) and shortening the prompt gave an immediate, zero-infrastructure measurement.
+- **Revisit if:** Monthly volume crosses 100,000 inputs or `avg_out` keeps creeping upward (since output tokens cost ~8.3× more than input tokens).
+
+## Reversals
+- **Day 9 spec → Day 23 implementation (retries):** Day 9 spec retried `500`/`503` errors as well as `429` and timeouts. Reversed to retry *only* timeouts and `429` so server errors and bugs surface loudly.
+- **Day 9 spec → Day 22 implementation (truncated JSON):** Day 9 spec said to reject truncated JSON as `invalid_json`. Changed to retry once inside `validate_or_retry()`, then return partial output with `shape_invalid`.
+
+## Open Questions
+| Question | Owner | Status |
+|---|---|---|
+| Should transient `503 UNAVAILABLE` spikes get 1–2 limited retries inside `_call()`? | Monika Negi (Builder) | Open |
+| Should `roles` exact-match scoring be added to `evals/score.py` and gated in CI? | Monika Negi (Builder) | Open |
+| How should the coordinator flag wrong rows back after the first live weekly batch? | Placement Coordinator (Owner) | Open |
+
+## Read-back
+- **Reviewer:** Pending
+- **3 choices in their own words:** Pending reply from cohort member.
+
+

@@ -20,3 +20,17 @@
 - **Planned time:** `3:00`
 - **Actual time:** `2:48`
 - **What I cut:** Cut the explanation of `retry-after`/backoff jitter, `run.log` formatting, and the USD-to-INR token math—the Placement Coordinator only needs the cost per notice (₹0.079), what gets flagged, and what the tool rejects.
+
+## Known Limitation (From Evals)
+
+- **Eval stat:** `apply_link` (or `ctc_min_lpa` / `ctc_max_lpa`) **fails 2 of 8** cases in `evals/score.py` (`6/8` exact match).
+- **Input:** `[paste the exact filename from evals/cases.jsonl that failed, e.g., 01-inputs/input_X.txt]`
+- **Wrong output:** `[paste the wrong value returned by the extractor vs. expected value]`
+- **Reason:** `[e.g., the notice formatted the URL/salary ambiguously, or the model pulled a footer/partial value instead of leaving it null]`
+- **What a fix takes:** Tighten the extraction rule in `src/prompt.txt` for that field and add a targeted regression test in `tests/test_extract.py` (plus exact `roles` scoring in `evals/score.py`).
+- **How the tool stays safe today:** Missing or unverified fields are surfaced explicitly in `flags` (e.g., `apply_link_missing`, `salary_missing`, `company_name_missing`) so the Placement Coordinator verifies flagged rows manually instead of blindly publishing them.
+
+### Owner's reaction
+- **Owner:** Placement Coordinator
+- **Reaction:** Pending — shared limitation with owner, awaiting reply.
+
